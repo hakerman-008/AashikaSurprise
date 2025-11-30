@@ -14,6 +14,7 @@ const photos = [
   { src: "/images/IMG_20251010_151853_727_1764490581647.jpg", span: "col-span-1 row-span-1" },
   { src: "/images/IMG-20251115-WA0005_1764490563847.jpg", span: "col-span-1 row-span-1" },
   { src: "/images/IMG_20251119_210919_828_1764490523577.jpg", span: "col-span-1 row-span-1" },
+  { src: "/images/IMG-20251115-WA0012_1764491276360.jpg", span: "col-span-1 row-span-1" },
 ];
 
 function FallingSnow() {
