@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -47,21 +47,36 @@ export default function BalloonPopGame() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#fff5f7] to-[#ffe0e6] flex flex-col items-center justify-center px-4 py-8">
-      <div className="text-center mb-8">
+      <motion.div 
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="text-center mb-8"
+      >
         <h1 className="font-serif text-5xl md:text-6xl text-gray-800 mb-4">Pop the Balloons!</h1>
-        <p className="text-lg text-gray-600">
+        <motion.p 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2 }}
+          className="text-lg text-gray-600"
+        >
           {gameComplete ? "🎉 All balloons popped!" : `Balloons: ${poppedCount}/${balloons.length}`}
-        </p>
-      </div>
+        </motion.p>
+      </motion.div>
 
-      <div className="relative w-full max-w-2xl h-96 bg-white/40 backdrop-blur-sm rounded-3xl border-2 border-primary/20 overflow-hidden">
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.2 }}
+        className="relative w-full max-w-2xl h-96 bg-white/40 backdrop-blur-sm rounded-3xl border-2 border-primary/20 overflow-hidden"
+      >
         {balloons.map(balloon => (
           !balloon.popped && (
             <motion.div
               key={balloon.id}
-              initial={{ opacity: 0 }}
+              initial={{ opacity: 0, scale: 0 }}
               animate={{ 
                 opacity: 1,
+                scale: 1,
                 y: [0, -20, 0],
               }}
               transition={{ 
@@ -88,28 +103,55 @@ export default function BalloonPopGame() {
             </motion.div>
           )
         ))}
-      </div>
+      </motion.div>
 
-      {gameComplete && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="mt-16 text-center max-w-2xl"
-        >
-          <div className="bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-xl border-2 border-primary">
-            <h2 className="font-display text-4xl text-primary mb-6">Fantastic! 🎈</h2>
-            <p className="font-serif text-xl text-gray-700 mb-4">
-              You popped all the balloons! Each one carries a wish for your beautiful birthday!
-            </p>
-          </div>
+      <AnimatePresence>
+        {gameComplete && (
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="mt-16 text-center max-w-2xl"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2 }}
+              className="bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-xl border-2 border-primary"
+            >
+              <motion.h2 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="font-display text-4xl text-primary mb-6"
+              >
+                Fantastic! 🎈
+              </motion.h2>
+              <motion.p 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4 }}
+                className="font-serif text-xl text-gray-700"
+              >
+                You popped all the balloons! Each one carries a wish for your beautiful birthday!
+              </motion.p>
+            </motion.div>
 
-          <Link href="/game3">
-            <Button className="mt-8 px-8 py-6 bg-primary hover:bg-primary/90 text-white rounded-full text-lg">
-              Next Surprise →
-            </Button>
-          </Link>
-        </motion.div>
-      )}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.6 }}
+              className="mt-8"
+            >
+              <Link href="/game3">
+                <Button className="px-8 py-6 bg-primary hover:bg-primary/90 text-white rounded-full text-lg">
+                  Next Surprise →
+                </Button>
+              </Link>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

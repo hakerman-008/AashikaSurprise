@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Heart, Sparkles } from "lucide-react";
+import { Heart, Sparkles, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { MusicPlayer } from "@/components/MusicPlayer";
+import { Link } from "wouter";
 
 // Updated paths to point to public/images
 const photos = [
@@ -58,7 +58,6 @@ export default function BirthdayPage() {
   
   return (
     <div className="min-h-screen bg-[#fff5f7] overflow-x-hidden font-sans selection:bg-primary/20">
-      <MusicPlayer />
       <FallingSnow />
       
       {/* Hero Section */}
@@ -94,14 +93,14 @@ export default function BirthdayPage() {
               >
                 View Gallery
               </Button>
-              <a href="/game1">
+              <Link href="/game1">
                 <Button 
                   size="lg" 
-                  className="rounded-full bg-primary hover:bg-primary/90 text-white px-8 shadow-lg shadow-pink-200/50"
+                  className="rounded-full bg-primary hover:bg-primary/90 text-white px-8 shadow-lg shadow-pink-200/50 flex items-center gap-2"
                 >
-                  Play Games 🎮
+                  Next Page <ChevronRight className="h-5 w-5" />
                 </Button>
-              </a>
+              </Link>
             </div>
           </motion.div>
 
