@@ -178,19 +178,10 @@ export default function BirthdayPage() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setShowFireworks(true)}
-            className="px-12 py-4 bg-gradient-to-r from-primary via-rose-400 to-pink-500 text-white font-bold text-lg md:text-xl rounded-full shadow-2xl hover:shadow-3xl transform transition-all duration-300 mb-6"
+            className="px-12 py-4 bg-gradient-to-r from-primary via-rose-400 to-pink-500 text-white font-bold text-lg md:text-xl rounded-full shadow-2xl hover:shadow-3xl transform transition-all duration-300"
           >
             ✨ Click Here ✨
           </motion.button>
-          <motion.p 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-gray-400 text-sm mt-4"
-          >
-            Launch fireworks to celebrate!
-          </motion.p>
         </div>
       </section>
 
