@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Heart, Sparkles, Calendar } from "lucide-react";
+import { Heart, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MusicPlayer } from "@/components/MusicPlayer";
@@ -113,20 +113,6 @@ export default function BirthdayPage() {
             </div>
             
             {/* Floating Elements */}
-            <motion.div 
-              animate={{ y: [0, -15, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -bottom-8 -left-8 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-3 max-w-[200px]"
-            >
-              <div className="bg-pink-100 p-2 rounded-full text-pink-500">
-                <Calendar size={24} />
-              </div>
-              <div>
-                <p className="text-xs text-gray-500 uppercase font-bold">Date</p>
-                <p className="text-sm font-medium text-gray-800">November 30th</p>
-              </div>
-            </motion.div>
-
             <motion.div 
               animate={{ y: [0, 15, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
