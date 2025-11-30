@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Heart, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { FireworksNightSky } from "@/components/FireworksNightSky";
 
 // Updated paths to point to public/images
 const photos = [
@@ -54,9 +55,11 @@ function FallingSnow() {
 
 export default function BirthdayPage() {
   const { scrollYProgress } = useScroll();
+  const [showFireworks, setShowFireworks] = useState(false);
   
   return (
     <div className="min-h-screen bg-[#fff5f7] overflow-x-hidden font-sans selection:bg-primary/20">
+      <FireworksNightSky isOpen={showFireworks} onClose={() => setShowFireworks(false)} />
       <FallingSnow />
       
       {/* Hero Section */}
@@ -165,8 +168,34 @@ export default function BirthdayPage() {
         </div>
       </section>
 
+      {/* Click Here Button Section */}
+      <section className="py-16 px-4 bg-gradient-to-b from-white to-pink-50 relative overflow-hidden">
+        <div className="container mx-auto text-center">
+          <motion.button
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setShowFireworks(true)}
+            className="px-12 py-4 bg-gradient-to-r from-primary via-rose-400 to-pink-500 text-white font-bold text-lg md:text-xl rounded-full shadow-2xl hover:shadow-3xl transform transition-all duration-300 mb-6"
+          >
+            ✨ Click Here ✨
+          </motion.button>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="text-gray-400 text-sm mt-4"
+          >
+            Launch fireworks to celebrate!
+          </motion.p>
+        </div>
+      </section>
+
       {/* Footer */}
-      <footer className="py-8 text-center text-gray-400 text-sm">
+      <footer className="py-8 text-center text-gray-400 text-sm bg-white">
         <p>Made with ❤️ for Aashika Younjann</p>
       </footer>
     </div>
