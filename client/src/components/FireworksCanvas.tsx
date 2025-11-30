@@ -1,6 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+
+interface Particle {
+  x: number;
+  y: number;
+  angle: number;
+  length: number;
+  color: string;
+  life: number;
+}
 
 interface FireworksCanvasProps {
   isOpen: boolean;
@@ -9,7 +18,7 @@ interface FireworksCanvasProps {
 
 export function FireworksCanvas({ isOpen, onClose }: FireworksCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number | undefined>();
+  const animationRef = useRef<number | undefined>(undefined);
 
   const colors = ["#ff4444", "#ffff00", "#4444ff", "#44ff44", "#ff44ff", "#ff8800", "#ff69b4"];
 
@@ -27,12 +36,12 @@ export function FireworksCanvas({ isOpen, onClose }: FireworksCanvasProps) {
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    let particleList = particles;
+    let particleList: Particle[] = [];
 
-    const createFirework = () => {
+    const createFirework = (): Particle[] => {
       const x = Math.random() * canvas.width;
       const y = Math.random() * canvas.height * 0.6;
-      const newParticles = [];
+      const newParticles: Particle[] = [];
 
       for (let i = 0; i < 20; i++) {
         newParticles.push({
@@ -52,9 +61,9 @@ export function FireworksCanvas({ isOpen, onClose }: FireworksCanvasProps) {
       ctx.fillStyle = "rgba(0, 0, 0, 0.1)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      particleList = particleList.filter((p) => p.life > 0);
+      particleList = particleList.filter((p: Particle) => p.life > 0);
 
-      particleList.forEach((particle) => {
+      particleList.forEach((particle: Particle) => {
         particle.life -= 0.02;
 
         const opacity = particle.life;
