@@ -1,55 +1,64 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import confetti from "canvas-confetti";
-import { Heart, Sparkles, Gift, Music, Calendar } from "lucide-react";
+import { Heart, Sparkles, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MusicPlayer } from "@/components/MusicPlayer";
 
+// Updated paths to point to public/images
 const photos = [
-  { src: "/attached_assets/IMG_20251010_151838_708_1764490581794.jpg", alt: "Aashika Saree Portrait", span: "col-span-1 row-span-2" },
-  { src: "/attached_assets/IMG-20251115-WA0001_1764490563975.jpg", alt: "Aashika Standing", span: "col-span-1 row-span-1" },
-  { src: "/attached_assets/IMG_20251115_091609_805_1764490564024.jpg", alt: "Aashika Close up", span: "col-span-1 row-span-1" },
-  { src: "/attached_assets/IMG-20250704-WA0018_1764490564057.jpg", alt: "Aashika Saree Full", span: "col-span-2 row-span-2" },
-  { src: "/attached_assets/IMG_20251010_151853_727_1764490581647.jpg", alt: "Aashika Shadow", span: "col-span-1 row-span-1" },
-  { src: "/attached_assets/IMG-20251115-WA0005_1764490563847.jpg", alt: "Aashika Pose", span: "col-span-1 row-span-1" },
-  { src: "/attached_assets/IMG_20251119_210919_828_1764490523577.jpg", alt: "Aashika Mood", span: "col-span-1 row-span-1" },
+  { src: "/images/IMG_20251010_151838_708_1764490581794.jpg", span: "col-span-1 row-span-2" },
+  { src: "/images/IMG-20251115-WA0001_1764490563975.jpg", span: "col-span-1 row-span-1" },
+  { src: "/images/IMG_20251115_091609_805_1764490564024.jpg", span: "col-span-1 row-span-1" },
+  { src: "/images/IMG-20250704-WA0018_1764490564057.jpg", span: "col-span-2 row-span-2" },
+  { src: "/images/IMG_20251010_151853_727_1764490581647.jpg", span: "col-span-1 row-span-1" },
+  { src: "/images/IMG-20251115-WA0005_1764490563847.jpg", span: "col-span-1 row-span-1" },
+  { src: "/images/IMG_20251119_210919_828_1764490523577.jpg", span: "col-span-1 row-span-1" },
 ];
+
+function FallingSnow() {
+  // Creating a sparse, gentle snow/petal effect
+  const particles = Array.from({ length: 20 }); // Reduced count for "lil less"
+  
+  return (
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      {particles.map((_, i) => (
+        <motion.div
+          key={i}
+          initial={{ 
+            y: -20, 
+            x: Math.random() * window.innerWidth, 
+            opacity: 0,
+            rotate: 0
+          }}
+          animate={{ 
+            y: window.innerHeight + 20, 
+            x: `calc(${Math.random() * 100}vw + ${Math.random() * 50 - 25}px)`,
+            opacity: [0, 0.8, 0],
+            rotate: 360
+          }}
+          transition={{ 
+            duration: 10 + Math.random() * 10, 
+            repeat: Infinity, 
+            delay: Math.random() * 10,
+            ease: "linear"
+          }}
+          className="absolute text-pink-200/40"
+        >
+          {i % 3 === 0 ? <Heart size={12} fill="currentColor" /> : <div className="w-2 h-2 bg-white rounded-full blur-[1px]" />}
+        </motion.div>
+      ))}
+    </div>
+  );
+}
 
 export default function BirthdayPage() {
   const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
   
-  const triggerConfetti = () => {
-    const duration = 3000;
-    const end = Date.now() + duration;
-
-    const frame = () => {
-      confetti({
-        particleCount: 2,
-        angle: 60,
-        spread: 55,
-        origin: { x: 0 },
-        colors: ['#ffb7b2', '#ff9aa2', '#ffdac1', '#e2f0cb', '#b5ead7', '#c7ceea']
-      });
-      confetti({
-        particleCount: 2,
-        angle: 120,
-        spread: 55,
-        origin: { x: 1 },
-        colors: ['#ffb7b2', '#ff9aa2', '#ffdac1', '#e2f0cb', '#b5ead7', '#c7ceea']
-      });
-
-      if (Date.now() < end) {
-        requestAnimationFrame(frame);
-      }
-    };
-    frame();
-  };
-
   return (
     <div className="min-h-screen bg-[#fff5f7] overflow-x-hidden font-sans selection:bg-primary/20">
       <MusicPlayer />
+      <FallingSnow />
       
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-4">
@@ -77,16 +86,9 @@ export default function BirthdayPage() {
             </p>
             <div className="flex gap-4 justify-center md:justify-start">
               <Button 
-                size="lg" 
-                className="rounded-full bg-primary hover:bg-primary/90 text-white px-8 shadow-lg shadow-pink-200/50 transition-all hover:scale-105"
-                onClick={triggerConfetti}
-              >
-                <Gift className="mr-2 h-5 w-5" /> Surprise Me
-              </Button>
-              <Button 
                 variant="outline" 
                 size="lg" 
-                className="rounded-full border-primary/30 text-primary hover:bg-pink-50"
+                className="rounded-full border-primary/30 text-primary hover:bg-pink-50 px-8"
                 onClick={() => document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 View Gallery
@@ -102,8 +104,8 @@ export default function BirthdayPage() {
           >
             <div className="relative aspect-[3/4] w-full max-w-md mx-auto rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white/50">
               <img 
-                src="/attached_assets/IMG_20251010_151838_708_1764490581794.jpg" 
-                alt="Aashika Main Portrait" 
+                src="/images/IMG_20251010_151838_708_1764490581794.jpg" 
+                alt="Aashika" 
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
@@ -154,10 +156,10 @@ export default function BirthdayPage() {
             >
               <img 
                 src={photo.src} 
-                alt={photo.alt}
+                alt=""
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-500" />
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500" />
             </motion.div>
           ))}
         </div>
