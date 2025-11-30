@@ -85,7 +85,7 @@ export default function BirthdayPage() {
             <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-md leading-relaxed">
               To the most beautiful soul, Aashika Younjann. May your day be filled with as much joy, laughter, and magic as you bring into the world.
             </p>
-            <div className="flex gap-4 justify-center md:justify-start">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <Button 
                 variant="outline" 
                 size="lg" 
@@ -94,6 +94,14 @@ export default function BirthdayPage() {
               >
                 View Gallery
               </Button>
+              <a href="/game1">
+                <Button 
+                  size="lg" 
+                  className="rounded-full bg-primary hover:bg-primary/90 text-white px-8 shadow-lg shadow-pink-200/50"
+                >
+                  Play Games 🎮
+                </Button>
+              </a>
             </div>
           </motion.div>
 
