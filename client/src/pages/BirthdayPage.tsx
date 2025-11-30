@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Heart, Sparkles, ChevronRight } from "lucide-react";
+import { Heart, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Link } from "wouter";
 
 // Updated paths to point to public/images
 const photos = [
@@ -84,24 +83,14 @@ export default function BirthdayPage() {
             <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-md leading-relaxed">
               To the most beautiful soul, Aashika Younjann. May your day be filled with as much joy, laughter, and magic as you bring into the world.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="rounded-full border-primary/30 text-primary hover:bg-pink-50 px-8"
-                onClick={() => document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                View Gallery
-              </Button>
-              <Link href="/game1">
-                <Button 
-                  size="lg" 
-                  className="rounded-full bg-primary hover:bg-primary/90 text-white px-8 shadow-lg shadow-pink-200/50 flex items-center gap-2"
-                >
-                  Next Page <ChevronRight className="h-5 w-5" />
-                </Button>
-              </Link>
-            </div>
+            <Button 
+              variant="outline" 
+              size="lg" 
+              className="rounded-full border-primary/30 text-primary hover:bg-pink-50 px-8"
+              onClick={() => document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              View Gallery
+            </Button>
           </motion.div>
 
           <motion.div 
